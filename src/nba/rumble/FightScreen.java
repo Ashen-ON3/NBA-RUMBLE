@@ -5,7 +5,7 @@
 package nba.rumble;
 
 
-import java.awt.Image;
+import java.awt.*;
 import javax.swing.ImageIcon;
 import Characters.CharacterLogicClasses.Character;
 /**
@@ -353,12 +353,6 @@ public class FightScreen extends javax.swing.JFrame {
             btnSkill2Player2.setEnabled(!isPlayer1Turn);
             btnSkill3Player2.setEnabled(!isPlayer1Turn);
         }
-        
-        
-        // Player 2's buttons are active ONLY if it is NOT Player 1's turn
-        btnSkill1Player2.setEnabled(!isPlayer1Turn);
-        btnSkill2Player2.setEnabled(!isPlayer1Turn);
-        btnSkill3Player2.setEnabled(!isPlayer1Turn);
     }
     
     private void checkGameOver() {
@@ -464,9 +458,9 @@ public class FightScreen extends javax.swing.JFrame {
         lblBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        getContentPane().setLayout(new AbsoluteLayout());
 
-        jpPVPScreen.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        jpPVPScreen.setLayout(new AbsoluteLayout());
 
         lblPlayer1HealthBar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Objects/healthBarNStaminaBar.png"))); // NOI18N
         jpPVPScreen.add(lblPlayer1HealthBar, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 50, 400, 60));
@@ -609,8 +603,6 @@ public class FightScreen extends javax.swing.JFrame {
         handleInsufficientStamina(player1Character, player2Character, true);
         return;
         }
-        
-        player1Character.useSkill1(player2Character);
 
         // Catch the returned text from the skill
         String battleLog = player1Character.useSkill1(player2Character);
@@ -803,5 +795,6 @@ public class FightScreen extends javax.swing.JFrame {
     private javax.swing.JProgressBar pbStaminaPlayer1;
     private javax.swing.JProgressBar pbStaminaPlayer2;
     private javax.swing.JTextArea txtDialogue;
+
     // End of variables declaration//GEN-END:variables
 }
